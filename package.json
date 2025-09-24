@@ -1,0 +1,15 @@
+{
+  "name": "vuln-test",
+  "version": "1.0.0",
+  "dependencies": {
+    "chalk": "5.0.1",
+    "debug": "4.3.1",
+    "lodash": "4.17.20",
+    "axios": "0.21.1",
+    "react": "18.1.0"
+  },
+  "devDependencies": {
+    "micromatch": "4.0.3",
+    "camelcase": "6.2.0"
+  }
+}
