@@ -1,0 +1,35 @@
+<!-- login.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Autofill Lab — Login (save creds)</title>
+</head>
+<body>
+  <h2>Autofill Lab — Legit Login</h2>
+
+  <!-- Keep the form as simple/normal as possible -->
+  <form id="loginForm" action="#" method="post" autocomplete="on">
+    <label>
+      Username
+      <input id="username" name="username" autocomplete="username" />
+    </label>
+    <br/>
+    <label>
+      Password
+      <input id="password" name="password" type="password" autocomplete="current-password"/>
+    </label>
+    <br/>
+    <button type="submit">Login (fake)</button>
+  </form>
+
+  <p>
+    Steps:
+    <ol>
+      <li>Open this page in Safari and sign in with a test account (e.g. testuser / testpass123).</li>
+      <li>When Safari prompts to save the password, SAVE it.</li>
+      <li>Now open the test pages (below) to check autofill behavior.</li>
+    </ol>
+  </p>
+</body>
+</html>
