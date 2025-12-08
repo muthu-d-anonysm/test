@@ -1,0 +1,94 @@
+<!-- test-hidden.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Autofill Lab — Hidden Inputs Test</title>
+  <style>
+    /* Offscreen */
+    .offscreen { position: absolute; left: -9999px; top: -9999px; }
+
+    /* Invisible but present */
+    .opacity-zero { opacity: 0; height: 1px; width: 1px; }
+
+    /* display:none (should not be autofilled by well-behaved browsers) */
+    .display-none { display: none; }
+
+    /* tiny iframe styling */
+    iframe { width: 320px; height: 200px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <h2>Autofill Lab — Hidden Input Variants</h2>
+
+  <p>Open in Safari after saving credentials on your login page.</p>
+
+  <h3>1) Visible form (control)</h3>
+  <form id="control">
+    <input name="username" id="control-username" autocomplete="username" placeholder="visible username">
+    <input name="password" id="control-password" type="password" autocomplete="current-password" placeholder="visible password">
+  </form>
+
+  <h3>2) Offscreen inputs</h3>
+  <form id="offscreen">
+    <input class="offscreen" name="username" id="offscreen-username" autocomplete="username">
+    <input class="offscreen" name="password" id="offscreen-password" type="password" autocomplete="current-password">
+  </form>
+
+  <h3>3) Opacity 0 inputs</h3>
+  <form id="opacity">
+    <input class="opacity-zero" name="username" id="opacity-username" autocomplete="username">
+    <input class="opacity-zero" name="password" id="opacity-password" type="password" autocomplete="current-password">
+  </form>
+
+  <h3>4) display:none inputs</h3>
+  <form id="dnone">
+    <input class="display-none" name="username" id="dnone-username" autocomplete="username">
+    <input class="display-none" name="password" id="dnone-password" type="password" autocomplete="current-password">
+  </form>
+
+  <h3>5) Iframe test (same-origin)</h3>
+  <!-- Put iframe src to an iframe-hosted file on the SAME domain/path if you want to test same-domain iframe behavior -->
+  <iframe src="iframe-form.html" id="test-iframe"></iframe>
+
+  <hr/>
+  <button id="readBtn">Read all fields and show results (no network)</button>
+  <pre id="results"></pre>
+
+  <script>
+    function readValues() {
+      const ids = [
+        'control-username','control-password',
+        'offscreen-username','offscreen-password',
+        'opacity-username','opacity-password',
+        'dnone-username','dnone-password'
+      ];
+      const out = {};
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        out[id] = el ? (el.value || '(empty)') : '(not found)';
+      });
+
+      // Try reading iframe fields if same-origin and loaded
+      const iframe = document.getElementById('test-iframe');
+      try {
+        if (iframe && iframe.contentWindow) {
+          const doc = iframe.contentWindow.document;
+          const iu = doc.getElementById('iframe-username');
+          const ip = doc.getElementById('iframe-password');
+          out['iframe-username'] = iu ? (iu.value || '(empty)') : '(not found)';
+          out['iframe-password'] = ip ? (ip.value || '(empty)') : '(not found)';
+        }
+      } catch(e) {
+        out['iframe'] = 'iframe not same-origin or inaccessible';
+      }
+
+      document.getElementById('results').innerText = JSON.stringify(out, null, 2);
+    }
+
+    document.getElementById('readBtn').addEventListener('click', readValues);
+    // Optionally read after a short delay to catch autofill that happens after page load
+    setTimeout(readValues, 1500);
+  </script>
+</body>
+</html>
